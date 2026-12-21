@@ -7,6 +7,10 @@ math: true
 ---
 
 # 🔍 경사 하강법
+
+🔗 경사하강 심화 개념에 대한 내용은 아래의 링크에 있습니다<br>
+[경사하강법(Gradient Descent)의 심화 내용을 알아보자](https://root0615.github.io/posts/gradient-descent2/)<br>
+
 ## 🔍 경사 하강법의 기본 개념
 경사하강법(Gradient Descent)은 <mark>**"Loss를 줄이려면 파라미터를 어느 방향으로 조금씩 움직여야하나"를 반복해서 찾아가는 방법**</mark>이다.<br>
 Pytorch에서 학습 루프의 `loss.backward()`와 `optimizer.step()`이 바로 이걸 하고 있었다.<br>
@@ -444,3 +448,8 @@ with torch.no_grad():   # 중간값 저장 안함 > 메모리 절약, 속도 향
 ```
 
 평가 코드에서 torch.no_grad()를 빼먹으면 결과는 같아도 메모리를 불필요하게 많이 쓰므로, 추론 시에는 항상 넣어주는 것이 효율적이다. <br>
+
+---
+
+🔗 경사하강 심화 개념에 대한 내용은 아래의 링크에 있습니다<br>
+[경사하강법(Gradient Descent)의 심화 내용을 알아보자](https://root0615.github.io/posts/gradient-descent2/)<br>
