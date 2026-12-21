@@ -57,14 +57,14 @@ $$
 지금까지 앞에서 공부했던 매우 단순한 뉴럴넷 예제이다.<br>
 
 - Input &rarr; Hidden
-    - $` h_1 = w_1 \times x `$
-        - hidden 레이어에서의 결과 값은 입력값($`x`$)과 가중치1($`w_1`$)을 곱해서 hidden feature ($`h_1`$)을 출력한다.
+    - $h_1 = w_1 \times x$
+        - hidden 레이어에서의 결과 값은 입력값($x$)과 가중치1($w_1$)을 곱해서 hidden feature ($h_1$)을 출력한다.
 - Hidden &rarr; Output
-    - $` \hat{Y} = w_2 \times h_1`$
-        - Output 레이어에서는 hidden 레이어의 결과물 hidden feature($`h_1`$)와 가중치2($`w_2`$)를 곱해서 예측값($`\hat{Y}`$)을 출력한다.
+    - $\hat{Y} = w_2 \times h_1$
+        - Output 레이어에서는 hidden 레이어의 결과물 hidden feature($h_1$)와 가중치2($w_2$)를 곱해서 예측값($\hat{Y}$)을 출력한다.
 - Output &rarr; Loss
-    - $`L = L(Y, \hat{Y})`$
-        - 마지막에는 실제값($`Y`$)와 예측값($`\hat{Y}`$)의 손실함수 값을 계산하여 Loss(오차) 값을 얻는다.
+    - $L = L(Y, \hat{Y})$
+        - 마지막에는 실제값($Y$)와 예측값($\hat{Y}$)의 손실함수 값을 계산하여 Loss(오차) 값을 얻는다.
 
 ⚠️ 위의 내용은 단순히 Scalar의 곱이다.<br>
 
@@ -75,12 +75,12 @@ $$
 
 ![weight_multi_aggregation](../assets/img/ML_DL/weight_multi_aggregation.png)<br>
 
-- $`\displaystyle \sum_{i=1}^{3} x_i w_{ji}`$ : 이전 Layer의 출력값($`x_i`$)는 가중치($`w_{ji}`$)에 곱해져서 합해진다. <br>
+- $\displaystyle \sum_{i=1}^{3} x_i w_{ji}$ : 이전 Layer의 출력값($x_i$)는 가중치($w_{ji}$)에 곱해져서 합해진다. <br>
     - 물론 이 뒤에 활성화 함수에 통과시켜 계산하지만 `일단 활성화 함수는 제외`하고 생각해보자.
 
-- 참고로 $`w_{ji}`$에서 
-    - $`j`$ 는 현재 Hidden ayer에서 $`j`$번째 뉴론을 의미
-    - $`i`$ 는 이전 layer에서 $`i`$번째 뉴론을 의미
+- 참고로 $w_{ji}$에서 
+    - $j$ 는 현재 Hidden ayer에서 $j$번째 뉴론을 의미
+    - $i$ 는 이전 layer에서 $i$번째 뉴론을 의미
 
 여기서 공식을 풀어써보자 <br>
 
@@ -99,17 +99,17 @@ w_{j1}x_1 + w_{j2}x_2 + w_{j3}x_3
 $$
 
 이것이 `hidden layer 하나의 뉴런에서 계산되어 나온 결과`이다.<br>
-그러면 이제 이걸 **$`N`$개의 입력값과 $`M`$개의 뉴런**으로 계산하는것을 행렬곱으로 표현해보자.<br>
+그러면 이제 이걸 **$N$개의 입력값과 $M$개의 뉴런**으로 계산하는것을 행렬곱으로 표현해보자.<br>
 헷갈리지 않게 참고사항을 한번 더 보고 행렬곱을 보자<br>
 
 - **참고사항**
-    - $`j`$ 는 현재 Hidden layer에서 $`j`$번째 뉴론을 의미
-    - $`i`$ 는 이전 Hidden layer에서 $`i`$번째 뉴론을 의미
-    - $`w_{ji}`$는 이전 레이어의 $`i`$ 번째 출력값($`x_i^{(t)}`$)과 현재 레이어의 $`j`$ 번째 뉴런 사이의 가중치를 의미
-    - $`t`$ 는 이전 Hidden layer
-    - $`t+1`$ 는 $`t`$ 레이어의 다음(현재) Hidden layer
-    - $`x_i^{(t)}`$ 는 $`t`$ 레이어의 $`i`$ 번째 뉴런의 출력값
-    - $`x_j^{(t+1)}`$ 는 $`t+1`$ 레이어의 $`j`$ 번째 뉴런의 출력값
+    - $j$ 는 현재 Hidden layer에서 $j$번째 뉴론을 의미
+    - $i$ 는 이전 Hidden layer에서 $i$번째 뉴론을 의미
+    - $w_{ji}$는 이전 레이어의 $i$ 번째 출력값($x_i^{(t)}$)과 현재 레이어의 $j$ 번째 뉴런 사이의 가중치를 의미
+    - $t$ 는 이전 Hidden layer
+    - $t+1$ 는 $t$ 레이어의 다음(현재) Hidden layer
+    - $x_i^{(t)}$ 는 $t$ 레이어의 $i$ 번째 뉴런의 출력값
+    - $x_j^{(t+1)}$ 는 $t+1$ 레이어의 $j$ 번째 뉴런의 출력값
 
 $$
 \begin{pmatrix} 
@@ -147,7 +147,7 @@ $$
 
 🧠 <mark>즉, 뉴럴 네트워크는 단순히 행렬곱이다라고 할 수 있다.(활성화 함수 제외)</mark><br>
 만약 `활성화 함수도 포함`시킨다면 그저 행렬곱으로 나온 `출력값을 활성화 함수로 통과(계산)`하면 된다.<br>
-활성화 함수를 **$`\sigma`$(시그마)** 라고 한다면 아래와 같이 계산한다.<br>
+활성화 함수를 **$\sigma$(시그마)** 라고 한다면 아래와 같이 계산한다.<br>
 
 $$
 x_j^{(t+1)} = \sigma 
@@ -177,22 +177,22 @@ $$
 그런데 속도는 (거리/시간)인데, "순간"은 시간이 0이라 0으로 나누는 것은 불가하다.<br>
 그래서 시간 간격을 0은 아니지만 0에 아주 가깝게 계속 줄여 보면서, 값이 어디에 가까워지는지 확인한다.<br>
 
-그럼 예를 하나 들어서, $`y = x^2`$ 일 때 $`x = 3`$일 경우에서 `y를 x에 대해 미분한 값`을 구한다고 생각해보자.<br>
+그럼 예를 하나 들어서, $y = x^2$ 일 때 $x = 3$일 경우에서 `y를 x에 대해 미분한 값`을 구한다고 생각해보자.<br>
 먼저 평균변화율을 구하는 공식을 보면,
 
 $$
 평균변화율 = (y의 \, 변화량) \, / \, (x의 \, 변화량)
 $$
 
-$`x`$를 1 만큼 움직인다고 했을 때, 3에서 4로 이동했으니 $`x`$의 변화량은 당연히 `1`이고, $`y = x^2`$ 에 대입하여 $`y`$의 변화량을 계산하면 `7`이다.<br>
-거기에 평균변화율의 공식을 적용하면 $`7 \, / \, 1`$ 이므로 평균변화율은 `7`이다.
+$x$를 1 만큼 움직인다고 했을 때, 3에서 4로 이동했으니 $x$의 변화량은 당연히 `1`이고, $y = x^2$ 에 대입하여 $y$의 변화량을 계산하면 `7`이다.<br>
+거기에 평균변화율의 공식을 적용하면 $7 \, / \, 1$ 이므로 평균변화율은 `7`이다.
 $$
 (4^2 - 3^2) / 1 = 7
 $$
 
 이게 끝이 아니라 여기서 우리는 아까전에 얘기했듯이 `0에 아주 가깝게 줄여보면서 어디에 가까워지는지 확인`해보자고 했다. 
 
-|x를 얼마나 움직였나 ($`\Delta x`$)|변화량 ÷ $`\Delta x`$|
+|x를 얼마나 움직였나 ($\Delta x$)|변화량 ÷ $\Delta x$|
 |---|---|
 |1|(16 − 9) ÷ 1 = 7|
 |0.1|(9.61 − 9) ÷ 0.1 = 6.1|
@@ -234,11 +234,11 @@ $x^n$을 미분하면 $n \cdot x^{n-1}$ 이다. <mark>지수를 앞으로 내리
 `고정한 변수는 그냥 숫자(상수)라고 생각하고 평소처럼 미분한다.`
 
 - **x로 편미분** (y를 숫자 취급)
-    - $x^2 \rarr 2x, \, xy \rarr y$ 이므로 $2x + y$ ($`x^0 = 1`$ 이다.)
+    - $x^2 \rarr 2x, \, xy \rarr y$ 이므로 $2x + y$ ($x^0 = 1$ 이다.)
         - $2x + y$ 에 $x=3, \, y=2$를 넣으면 $6 + 2 = 8$
 
 - **y로 편미분** (x를 숫자 취급)
-    - $x^2$는 y가 없으니 상수 $`\rarr 0`$, $xy \rarr x$ 이므로 $x$ 만 남음
+    - $x^2$는 y가 없으니 상수 $\rarr 0$, $xy \rarr x$ 이므로 $x$ 만 남음
         - $x=3$ 이므로 결과는 $3$
 
 
@@ -322,17 +322,17 @@ $$
 ### 🔍 Auto Differentiation의 목적
 - Gradient Descent(경사하강)을 수행하기 위해서는 `Loss`를 뉴럴넷 모델의 `weight parameter들에 대해서 미분한 값(경사)`이 필요하다.
 
-    - 경사하강법은 $`w_{i+1} = w_i - \eta \cdot (\partial L/\partial w)`$ 로 업데이트 한다는 것을 기억해야한다.<br> 
-    $`\partial L/\partial w`$는 <mark>미분하여 나온 기울기(경사)</mark>값이다.<br>
+    - 경사하강법은 $w_{i+1} = w_i - \eta \cdot (\partial L/\partial w)$ 로 업데이트 한다는 것을 기억해야한다.<br> 
+    $\partial L/\partial w$는 <mark>미분하여 나온 기울기(경사)</mark>값이다.<br>
     경사를 알아야 `가중치를 어느쪽으로 움직여야 Loss가 줄어드는지 알려주는 나침반 역할`을 하기 때문이다.
 
-- 즉, $`\frac{\partial L}{\partial w}`$ 을 뉴럴넷을 구성하는 각 weight parameter. $`w_i  \in \{w_1, ..., w_N\}`$ 들에 대해서 구해야한다.
+- 즉, $\frac{\partial L}{\partial w}$ 을 뉴럴넷을 구성하는 각 weight parameter. $w_i  \in \{w_1, ..., w_N\}$ 들에 대해서 구해야한다.
 
     - 신경망에는 `수천 ~ 수억개의 가중치`가 있고 각 가중치마다 Loss에 미치는 영향이 다르다.<br>
     그래서 <mark>가중치 하나하나에 대해 올리거나 내려서 얼마나 Loss를 줄일 수 있는지 판단하기 위해 모든 가중치의 기울기를 구해야한다.</mark>
-    - 그래서 결론적으로  $`\frac{\partial L}{\partial w_1}, \frac{\partial L}{\partial w_2}, \frac{\partial L}{\partial w_3}, ..., \frac{\partial L}{\partial w_N}`$ 을 구해야한다.<br>
+    - 그래서 결론적으로  $\frac{\partial L}{\partial w_1}, \frac{\partial L}{\partial w_2}, \frac{\partial L}{\partial w_3}, ..., \frac{\partial L}{\partial w_N}$ 을 구해야한다.<br>
 
-- Auto Differentiation은 미분의 chain rule 특징을 활용해서 Computationally Efficient(계산 효율적)하게 각 $`\frac{\partial L}{\partial w}`$을 구하는 방법이다.
+- Auto Differentiation은 미분의 chain rule 특징을 활용해서 Computationally Efficient(계산 효율적)하게 각 $\frac{\partial L}{\partial w}$을 구하는 방법이다.
 
 - Auto Differentiation은 2가지 종류가 있다.
     - Forward Differentiation
@@ -346,14 +346,14 @@ $$
 그럼 `Chain rule(연쇄법칙)`을 쓰면 어떻게 달라질까?<br>
 이전에 보았던 아주 단순한 신경망을 확인하여 예를 들어보자<br>
 
-![single variate single neuron](assets/img/ML_DL/SVSN.png){: width="400"}<br>
+![single variate single neuron](../assets/img/ML_DL/SVSN.png){: width="400"}<br>
 
-> 값 : $`x=1, \, w_1 = 2, \, w_2 = 3, \, t(정답) = 5`$<br>
+> 값 : $x=1, \, w_1 = 2, \, w_2 = 3, \, t(정답) = 5$<br>
 
 #### 🛠️ 1. Forward (앞으로 계산)<br>
-- $`h_1 = w_1 \times x = 2 \times 1 = 2`$
-- $`\hat{y} = w_2 \times h_1 = 3 \times 2 = 6`$
-- $`L = (\hat{y} - t)^2 = (6 - 5)^2 = 1`$
+- $h_1 = w_1 \times x = 2 \times 1 = 2$
+- $\hat{y} = w_2 \times h_1 = 3 \times 2 = 6$
+- $L = (\hat{y} - t)^2 = (6 - 5)^2 = 1$
 
 ⚠️ Forward로 계산하는 것은 각 뉴런의 출력값을 계산하는 것뿐 기울기는 계산되지 않은 상태이다.<br>
 
@@ -363,9 +363,9 @@ $$
 > Loss에서 출발해서, 뒤에서 앞으로 한 칸씩 가며 "이게 Loss에 얼마나 영향을 주나"를 전달하는 과정.
 
 1️⃣ **backward 시작 전에 forward를 하면서 저장한 값을 확인한다.**<br>
-- $`h = 2`$
-- $`\hat{y} = 6`$
-- $`L = 1`$
+- $h = 2$
+- $\hat{y} = 6$
+- $L = 1$
 - backward는 이 저장한 재료를 쓴다.
 
 2️⃣ **Backward의 규칙은 딱 하나이다.**<br>
@@ -381,29 +381,29 @@ $$
 
 3️⃣ **한 칸씩 직접 해보기**<br>
 
-**0칸 출발** : $`\partial L / \partial L = 1`$<br>
+**0칸 출발** : $\partial L / \partial L = 1$<br>
 `"L을 1만큼 바꾸면 L은 1만큼 바뀐다."` 당연한 값이고, 모든 backward는 여기서 시작한다.<br>
 
-**1칸** : $`L = (\hat{y} - t)^2`$ 지점
-- 뒤에서 받은 값 : $`\partial L / \partial L = 1`$
+**1칸** : $L = (\hat{y} - t)^2$ 지점
+- 뒤에서 받은 값 : $\partial L / \partial L = 1$
 - 국소 미분 :<br>
-    $`\partial L / \partial \hat{y} = 2(\hat{y} -t) = 2 \times (6 - 5) = 2 \larr`$ 메모해둔 $`\hat{y} = 6`$를 사용
-- 넘겨줄 값 : $`1 \times 2 = \partial L / \partial \hat{y} = 2`$
+    $\partial L / \partial \hat{y} = 2(\hat{y} -t) = 2 \times (6 - 5) = 2 \larr$ 메모해둔 $\hat{y} = 6$를 사용
+- 넘겨줄 값 : $1 \times 2 = \partial L / \partial \hat{y} = 2$
 
-**2칸** : $`\hat{y} = w_2 \times h`$ 지점<br>
-이 칸에는 `입력이 두 개`($`w_2, h`$)라서 두 갈래로 나눠 넘긴다.
+**2칸** : $\hat{y} = w_2 \times h$ 지점<br>
+이 칸에는 `입력이 두 개`($w_2, h$)라서 두 갈래로 나눠 넘긴다.
 
-- 뒤에서 받은 값 : $`\partial L / \partial \hat{y} = 2`$
-- $`w_2`$ 쪽 : 국소 미분 $`\partial \hat{y} / \partial w_2 = h = 2 \larr`$ 메모해둔 $`h=2`$ 사용<br> 
-    $`\rarr 2 \times 2 = \partial L / \partial w_2 = 4`$ ✅ ($w_2$ 기울기 완성)
-- $`h`$ 쪽 : 국소 미분 $`\partial \hat{y} / \partial h = w_2 = 3`$<br>
-    $`\rarr 2 \times 3 = \partial L / \partial h = 6`$ (다음 칸으로 넘김)
+- 뒤에서 받은 값 : $\partial L / \partial \hat{y} = 2$
+- $w_2$ 쪽 : 국소 미분 $\partial \hat{y} / \partial w_2 = h = 2 \larr$ 메모해둔 $h=2$ 사용<br> 
+    $\rarr 2 \times 2 = \partial L / \partial w_2 = 4$ ✅ ($w_2$ 기울기 완성)
+- $h$ 쪽 : 국소 미분 $\partial \hat{y} / \partial h = w_2 = 3$<br>
+    $\rarr 2 \times 3 = \partial L / \partial h = 6$ (다음 칸으로 넘김)
 
-**3칸** : $`h = w_1 \times x`$ 지점<br>
+**3칸** : $h = w_1 \times x$ 지점<br>
 
-- 뒤에서 받은 값 : $`\partial L / \partial h = 6`$
-- $w_1$ 쪽 : 국소 미분 $`\partial h / \partial w_1 = x = 1`$<br>
-    $`\rarr 6 \times 1 = \partial L / \partial w_1 = 6`$ ✅ ($w_1$ 기울기 완성)
+- 뒤에서 받은 값 : $\partial L / \partial h = 6$
+- $w_1$ 쪽 : 국소 미분 $\partial h / \partial w_1 = x = 1$<br>
+    $\rarr 6 \times 1 = \partial L / \partial w_1 = 6$ ✅ ($w_1$ 기울기 완성)
 - $x$ 쪽 : $x$는 데이터라 고칠 대상이 아니므로 학습에서는 계산하지 않음.
 
 **결과** : 뒤에서 앞으로 한번 훑었더니 모든 가중치의 기울기가 나왔다.
@@ -423,8 +423,8 @@ Backward 때 재사용되는 값은 `두 종류`가 있다.<br>
 
 forward 때의 어떤것을 저장해놨는지 기억이 안나면 다시 위로 돌아가서 보고오는게 좋을 것 같다.<br>
 지금 위의 이미지에서 뒤에서 받은 값(기울기)을 표시했다.
-- 노란색 박스 ($`\partial L / \partial \hat{y}`$) : 1칸 지점에서 만들어졌고 2칸의 $w_2$ 쪽과 $h$ 쪽에서 2번 사용되었다.
-- 빨간색 점선박스 ($`\partial L / \partial h`$) : 2칸에서 만들어졌으며, 3칸의 $w_1$ 쪽에서 재사용되었다.
+- 노란색 박스 ($\partial L / \partial \hat{y}$) : 1칸 지점에서 만들어졌고 2칸의 $w_2$ 쪽과 $h$ 쪽에서 2번 사용되었다.
+- 빨간색 점선박스 ($\partial L / \partial h$) : 2칸에서 만들어졌으며, 3칸의 $w_1$ 쪽에서 재사용되었다.
 
 🤔 **이 중간에 재사용되는 값들은 어떻게 저장되는거지??**<br>
 - `forward 때의 저장된 값`의 경우 파이토치에서는 연산을 할 때마다 계산 그래프에 `연산 노드`를 하나씩 만들고, 그 노드가 backward에 필요한 값을 붙잡고 있다. <br>
@@ -449,8 +449,8 @@ Reverse-mode 자동 미분(= 역전파)은 <mark>chain rule(연쇄법칙) 계산
 
 핵심은 <mark>Backward(역전파)를 진행하여 모든 가중치의 기울기를 구하고 가중치가 어느 방향으로 움직여야 오차가 줄어드는지 확인</mark>할 수 있다.<br>
 한가지 더 정확히 말하면 <mark>기울기는 "오차가 커지는 방향"</mark>이다. <br>
-기울기($`\partial L/ \partial w`$)는 "가중치($w$)를 늘리면 Loss가 얼마나 늘어나나" 이므로, Loss가 가장 빠르게 커지는 방향을 가리킨다.<br>
-그래서 update를 할 경우 식에 학습률($`\eta`$)에 <mark>마이너스</mark>가 붙어 계산된다.
+기울기($\partial L/ \partial w$)는 "가중치($w$)를 늘리면 Loss가 얼마나 늘어나나" 이므로, Loss가 가장 빠르게 커지는 방향을 가리킨다.<br>
+그래서 update를 할 경우 식에 학습률($\eta$)에 <mark>마이너스</mark>가 붙어 계산된다.
 
 $$
 w \larr w - \eta \cdot \frac{\partial L}{\partial w}
@@ -468,10 +468,10 @@ $$
 W \rarr W - \eta \cdot \frac{\partial L}{\partial W}
 $$
 
-$`\partial L / \partial W`$는 W와 모양이 똑같은 행렬이고, 각 칸에는 "그 weight 하나를 바꾸면 Loss가 얼마나 변하나"가 들어있다.<br>
+$\partial L / \partial W$는 W와 모양이 똑같은 행렬이고, 각 칸에는 "그 weight 하나를 바꾸면 Loss가 얼마나 변하나"가 들어있다.<br>
 그러니 업데이트는 `칸마다 따로 경사하강법을 하는 것`과 같다.<br>
 
-진짜 질문은 "이 $`\partial L / \partial W`$ 행렬을 어떻게 한번에 구하나"이고, 여기서 행렬곱이 등장한다.<br>
+진짜 질문은 "이 $\partial L / \partial W$ 행렬을 어떻게 한번에 구하나"이고, 여기서 행렬곱이 등장한다.<br>
 
 ### 2️⃣ Forward (순전파): 입력 2개 출력 2개인 층
 
@@ -499,8 +499,8 @@ x_2
 $$
 
 풀어 쓰면 결국 앞에서 본 곱셈과 덧셈이다.<br>
-- $`\hat{y}_1 = W_{11} x_1 + W_{12} x_2`$
-- $`\hat{y}_2 = W_{21} x_1 + W_{22} x_2`$
+- $\hat{y}_1 = W_{11} x_1 + W_{12} x_2$
+- $\hat{y}_2 = W_{21} x_1 + W_{22} x_2$
 
 **숫자 예시**<br>
 $$
@@ -527,10 +527,10 @@ t =
 \end{bmatrix}
 $$
 
-- $`\hat{y} = [\hat{y}_1, \, \hat{y}_2] = [5, \, 2]`$
-    - $`\hat{y}_1 = 1 \cdot 1 + 2 \cdot 2 = 5`$
-    - $`\hat{y}_2 = 0 \cdot 1 + 1 \cdot 2 = 2`$
-- $`L = (5 - 4)^2 - (2 - 0)^2 = 1 + 4 = 5`$
+- $\hat{y} = [\hat{y}_1, \, \hat{y}_2] = [5, \, 2]$
+    - $\hat{y}_1 = 1 \cdot 1 + 2 \cdot 2 = 5$
+    - $\hat{y}_2 = 0 \cdot 1 + 1 \cdot 2 = 2$
+- $L = (5 - 4)^2 - (2 - 0)^2 = 1 + 4 = 5$
 
 ### 3️⃣ Backward (역전파)
 여기서 쓰는 규칙은 2가지이다.<br>
@@ -552,13 +552,13 @@ x₂ ──(W₂₂)──┘
 W의 첫번째 숫자 = 어느 출력으로 가는지, 두 번째 숫자 = 어느 입력에서 오는지이다.<br>
 예를 들어 $W_{12}$는 "$x_2$ 에서 $\hat{y}_1$ 으로 가는 선"이다.<br>
 
-#### 📌 1단계: Loss &rarr; $`\hat{y}_1, \hat{y}_2`$ (출력마다 따로)
+#### 📌 1단계: Loss &rarr; $\hat{y}_1, \hat{y}_2$ (출력마다 따로)
 
 앞에서 한 1칸을 출력 두 개에 각각 하면 된다.<br>
-- $`\partial L / \partial \hat{y}_1 = 2(\hat{y}_1 - t_1) = 2 \times (5 - 4) = 2`$
-- $`\partial L / \partial \hat{y}_2 = 2(\hat{y}_2 - t_2) = 2 \times (2 - 0) = 4`$
+- $\partial L / \partial \hat{y}_1 = 2(\hat{y}_1 - t_1) = 2 \times (5 - 4) = 2$
+- $\partial L / \partial \hat{y}_2 = 2(\hat{y}_2 - t_2) = 2 \times (2 - 0) = 4$
 
-이제 $`\hat{y}_1`$ 쪽 선들은 `2`를, $`\hat{y}_2`$ 쪽 선들은 `4`를 받는다.
+이제 $\hat{y}_1$ 쪽 선들은 `2`를, $\hat{y}_2$ 쪽 선들은 `4`를 받는다.
 
 이렇게 받은 값이 숫자 하나가 아니라 `벡터 g = [2, 4]`가 된다.
 
@@ -566,14 +566,14 @@ W의 첫번째 숫자 = 어느 출력으로 가는지, 두 번째 숫자 = 어�
 
 > weight의 기울기 = (그 선이 연결된 출력에서 받은 값) x (국소미분 값)
 
-&rarr; 예를 들어 $`W_{11}`$은 $`W_{11} x_1 + W_{12} x_2`$에만 들어있고 이 선은 $\hat{y}_1$이므로<br>
+&rarr; 예를 들어 $W_{11}$은 $W_{11} x_1 + W_{12} x_2$에만 들어있고 이 선은 $\hat{y}_1$이므로<br>
 먼저 국소 미분을 하면<br>
-- $`W_{11}x_1 \rarr x_1, \, W_{12}x_2 \rarr 0`$ ($W_{12}$는 상수처리되므로 $0 \times 2 = 0$)
-- 결국 남은건 $`\partial \hat{y}_1 / \partial W_{11} = x_1 = 1`$ 로 국소미분한 결과값은 `1`이다.
+- $W_{11}x_1 \rarr x_1, \, W_{12}x_2 \rarr 0$ ($W_{12}$는 상수처리되므로 $0 \times 2 = 0$)
+- 결국 남은건 $\partial \hat{y}_1 / \partial W_{11} = x_1 = 1$ 로 국소미분한 결과값은 `1`이다.
 
 이제 그선에서 받은 값은 $g_1 = 2$ 이고 국소미분한 결과는 `1`이므로 계산하면
 
-- $`\partial L / \partial W_{11} = g_1(받은값) \times x_1(국소 미분 값) = 2 \times 1 = 2`$
+- $\partial L / \partial W_{11} = g_1(받은값) \times x_1(국소 미분 값) = 2 \times 1 = 2$
 
 위 내용을 일반화하면,<br>
 
@@ -596,10 +596,10 @@ x₂ ──(W₂₂)──┘
 
 |weight|어느 선?|받은 값|x(곱하기) 국소미분값|기울기|
 |---|---|---|---|---|
-|$W_{11}$|$x_1 \rarr \hat{y}_1$|$g_1 = 2$|$`\times \, \partial \hat{y}_1 / \partial W_{11} = x_1 = 1`$|2|
-|$W_{12}$|$x_2 \rarr \hat{y}_1$|$g_1 = 2$|$`\times \, \partial \hat{y}_1 / \partial W_{12} = x_2 = 2`$|4|
-|$W_{21}$|$x_1 \rarr \hat{y}_2$|$g_2 = 4$|$`\times \, \partial \hat{y}_2 / \partial W_{21} = x_1 = 1`$|4|
-|$W_{22}$|$x_2 \rarr \hat{y}_2$|$g_2 = 4$|$`\times \, \partial \hat{y}_2 / \partial W_{22} = x_2 = 2`$|8|
+|$W_{11}$|$x_1 \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial W_{11} = x_1 = 1$|2|
+|$W_{12}$|$x_2 \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial W_{12} = x_2 = 2$|4|
+|$W_{21}$|$x_1 \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial W_{21} = x_1 = 1$|4|
+|$W_{22}$|$x_2 \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial W_{22} = x_2 = 2$|8|
 
 위의 내용을 한꺼번에 쓰면, <br>
 
@@ -631,7 +631,7 @@ $$
 $$
 
 #### 📌 3단계: 앞 층으로 넘길 값 (규칙A + 규칙B)
-이 층 앞에 또 층이 있다고 가정하면, $`x_1, x_2`$의 기울기를 넘겨줘야한다.<br>
+이 층 앞에 또 층이 있다고 가정하면, $x_1, x_2$의 기울기를 넘겨줘야한다.<br>
 그런데 그림을 보면 $x_1$도, $x_2$도 선이 2개씩 나가 있다.<br>
 그래서 `규칙B(더하기)`가 필요하다<br>
 
@@ -658,10 +658,10 @@ $$
 
 |$x$|어느 선?|받은 값|x(곱하기) 국소미분값|기울기|
 |---|---|---|---|---|
-|$x_1$|$W_{11} \rarr \hat{y}_1$|$g_1 = 2$|$`\times \, \partial \hat{y}_1 / \partial x_1 = W_{11} = 1`$|2|
-|$x_1$|$W_{21} \rarr \hat{y}_2$|$g_2 = 4$|$`\times \, \partial \hat{y}_2 / \partial x_1 = W_{21} = 0`$|0|
+|$x_1$|$W_{11} \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial x_1 = W_{11} = 1$|2|
+|$x_1$|$W_{21} \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial x_1 = W_{21} = 0$|0|
 
-- 합: $`\partial L / \partial x_1 = 2 + 0 = 2`$
+- 합: $\partial L / \partial x_1 = 2 + 0 = 2$
 
 ---
 
@@ -669,10 +669,10 @@ $$
 
 |$x$|어느 선?|받은 값|x(곱하기) 국소미분값|기울기|
 |---|---|---|---|---|
-|$x_2$|$W_{12} \rarr \hat{y}_1$|$g_1 = 2$|$`\times \, \partial \hat{y}_1 / \partial x_2 = W_{12} = 2`$|4|
-|$x_2$|$W_{22} \rarr \hat{y}_2$|$g_2 = 4$|$`\times \, \partial \hat{y}_2 / \partial x_2 = W_{22} = 1`$|4|
+|$x_2$|$W_{12} \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial x_2 = W_{12} = 2$|4|
+|$x_2$|$W_{22} \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial x_2 = W_{22} = 1$|4|
 
-- 합: $`\partial L / \partial x_2 = 4 + 4 = 8`$
+- 합: $\partial L / \partial x_2 = 4 + 4 = 8$
 
 ---
 
