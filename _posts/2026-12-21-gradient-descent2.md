@@ -60,11 +60,11 @@ $$
     - $h_1 = w_1 \times x$
         - hidden 레이어에서의 결과 값은 입력값($x$)과 가중치1($w_1$)을 곱해서 hidden feature ($h_1$)을 출력한다.
 - Hidden &rarr; Output
-    - $\hat{Y} = w_2 \times h_1$
-        - Output 레이어에서는 hidden 레이어의 결과물 hidden feature($h_1$)와 가중치2($w_2$)를 곱해서 예측값($\hat{Y}$)을 출력한다.
+    - $\hat y = w_2 \times h_1$
+        - Output 레이어에서는 hidden 레이어의 결과물 hidden feature($h_1$)와 가중치2($w_2$)를 곱해서 예측값($\hat y$)을 출력한다.
 - Output &rarr; Loss
-    - $L = L(Y, \hat{Y})$
-        - 마지막에는 실제값($Y$)와 예측값($\hat{Y}$)의 손실함수 값을 계산하여 Loss(오차) 값을 얻는다.
+    - $L = L(Y, \hat y)$
+        - 마지막에는 실제값($Y$)와 예측값($\hat y$)의 손실함수 값을 계산하여 Loss(오차) 값을 얻는다.
 
 ⚠️ 위의 내용은 단순히 Scalar의 곱이다.<br>
 
@@ -154,7 +154,7 @@ x_j^{(t+1)} = \sigma
 \begin{pmatrix} 
 \displaystyle \sum_{i=1}^{N} w_{ji} x_i^{(t)}
 \end{pmatrix}
-\, \rarr \, 
+\, \to \, 
 x^{(t+1)} = \sigma (Wx^{(t)})
 $$
 
@@ -209,9 +209,9 @@ $x$의 간격을 0에 가깝게 줄일수록 `6`에 가까워지는걸 볼 수 �
 ### 📄 미분의 공식
 $x^n$을 미분하면 $n \cdot x^{n-1}$ 이다. <mark>지수를 앞으로 내리고, 지수는 1 줄이기</mark>
 
-- $x^2 \rarr 2x$
-- $x^3 \rarr 3x^2$
-- $5x \rarr 5$
+- $x^2 \to 2x$
+- $x^3 \to 3x^2$
+- $5x \to 5$
 - <mark>상수(예:7) &rarr; 0 (변하지 않으니까 변화율도 0)</mark>
 
 ### 💬 편미분을 쉽게 설명
@@ -234,11 +234,11 @@ $x^n$을 미분하면 $n \cdot x^{n-1}$ 이다. <mark>지수를 앞으로 내리
 `고정한 변수는 그냥 숫자(상수)라고 생각하고 평소처럼 미분한다.`
 
 - **x로 편미분** (y를 숫자 취급)
-    - $x^2 \rarr 2x, \, xy \rarr y$ 이므로 $2x + y$ ($x^0 = 1$ 이다.)
+    - $x^2 \to 2x, \, xy \to y$ 이므로 $2x + y$ ($x^0 = 1$ 이다.)
         - $2x + y$ 에 $x=3, \, y=2$를 넣으면 $6 + 2 = 8$
 
 - **y로 편미분** (x를 숫자 취급)
-    - $x^2$는 y가 없으니 상수 $\rarr 0$, $xy \rarr x$ 이므로 $x$ 만 남음
+    - $x^2$는 y가 없으니 상수 $\to 0$, $xy \to x$ 이므로 $x$ 만 남음
         - $x=3$ 이므로 결과는 $3$
 
 
@@ -303,8 +303,8 @@ $y=(2x+1)^2$ 를 $x$에 대해 미분해보자.<br>
     |$y = u^2$|9|9.1204|0.1204|
 
     각 단계의 변화율을 따로 구해보면:<br>
-    - $u$가 $x$에 대해 변한 비율 : $ 0.02 ÷ 0.01 = 2 \rarr f'(1) = 2 $ 와 같다.
-    - $y$가 $u$에 대해 변한 비율 : $0.1204 ÷ 0.02 = 6.02 \rarr$ 간격을 줄이면 $g'(3) = 6$ 에 다가간다.
+    - $u$가 $x$에 대해 변한 비율 : $ 0.02 ÷ 0.01 = 2 \to f'(1) = 2 $ 와 같다.
+    - $y$가 $u$에 대해 변한 비율 : $0.1204 ÷ 0.02 = 6.02 \to$ 간격을 줄이면 $g'(3) = 6$ 에 다가간다.
     - 둘을 곱하면 : $2 \times 6.02 = 12.04$
     - $y$가 $x$에 대해 직접 변한 비율 : $0.1204 ÷ 0.01 = 12.04$
 
@@ -352,8 +352,8 @@ $$
 
 #### 🛠️ 1. Forward (앞으로 계산)<br>
 - $h_1 = w_1 \times x = 2 \times 1 = 2$
-- $\hat{y} = w_2 \times h_1 = 3 \times 2 = 6$
-- $L = (\hat{y} - t)^2 = (6 - 5)^2 = 1$
+- $\hat y = w_2 \times h_1 = 3 \times 2 = 6$
+- $L = (\hat y - t)^2 = (6 - 5)^2 = 1$
 
 ⚠️ Forward로 계산하는 것은 각 뉴런의 출력값을 계산하는 것뿐 기울기는 계산되지 않은 상태이다.<br>
 
@@ -364,7 +364,7 @@ $$
 
 1️⃣ **backward 시작 전에 forward를 하면서 저장한 값을 확인한다.**<br>
 - $h = 2$
-- $\hat{y} = 6$
+- $\hat y = 6$
 - $L = 1$
 - backward는 이 저장한 재료를 쓴다.
 
@@ -384,26 +384,26 @@ $$
 **0칸 출발** : $\partial L / \partial L = 1$<br>
 `"L을 1만큼 바꾸면 L은 1만큼 바뀐다."` 당연한 값이고, 모든 backward는 여기서 시작한다.<br>
 
-**1칸** : $L = (\hat{y} - t)^2$ 지점
+**1칸** : $L = (\hat y - t)^2$ 지점
 - 뒤에서 받은 값 : $\partial L / \partial L = 1$
 - 국소 미분 :<br>
-    $\partial L / \partial \hat{y} = 2(\hat{y} -t) = 2 \times (6 - 5) = 2 \larr$ 메모해둔 $\hat{y} = 6$를 사용
-- 넘겨줄 값 : $1 \times 2 = \partial L / \partial \hat{y} = 2$
+    $\partial L / \partial \hat y = 2(\hat y -t) = 2 \times (6 - 5) = 2 \gets$ 메모해둔 $\hat y = 6$를 사용
+- 넘겨줄 값 : $1 \times 2 = \partial L / \partial \hat y = 2$
 
-**2칸** : $\hat{y} = w_2 \times h$ 지점<br>
+**2칸** : $\hat y = w_2 \times h$ 지점<br>
 이 칸에는 `입력이 두 개`($w_2, h$)라서 두 갈래로 나눠 넘긴다.
 
-- 뒤에서 받은 값 : $\partial L / \partial \hat{y} = 2$
-- $w_2$ 쪽 : 국소 미분 $\partial \hat{y} / \partial w_2 = h = 2 \larr$ 메모해둔 $h=2$ 사용<br> 
-    $\rarr 2 \times 2 = \partial L / \partial w_2 = 4$ ✅ ($w_2$ 기울기 완성)
-- $h$ 쪽 : 국소 미분 $\partial \hat{y} / \partial h = w_2 = 3$<br>
-    $\rarr 2 \times 3 = \partial L / \partial h = 6$ (다음 칸으로 넘김)
+- 뒤에서 받은 값 : $\partial L / \partial \hat y = 2$
+- $w_2$ 쪽 : 국소 미분 $\partial \hat y / \partial w_2 = h = 2 \gets$ 메모해둔 $h=2$ 사용<br> 
+    $\to 2 \times 2 = \partial L / \partial w_2 = 4$ ✅ ($w_2$ 기울기 완성)
+- $h$ 쪽 : 국소 미분 $\partial \hat y / \partial h = w_2 = 3$<br>
+    $\to 2 \times 3 = \partial L / \partial h = 6$ (다음 칸으로 넘김)
 
 **3칸** : $h = w_1 \times x$ 지점<br>
 
 - 뒤에서 받은 값 : $\partial L / \partial h = 6$
 - $w_1$ 쪽 : 국소 미분 $\partial h / \partial w_1 = x = 1$<br>
-    $\rarr 6 \times 1 = \partial L / \partial w_1 = 6$ ✅ ($w_1$ 기울기 완성)
+    $\to 6 \times 1 = \partial L / \partial w_1 = 6$ ✅ ($w_1$ 기울기 완성)
 - $x$ 쪽 : $x$는 데이터라 고칠 대상이 아니므로 학습에서는 계산하지 않음.
 
 **결과** : 뒤에서 앞으로 한번 훑었더니 모든 가중치의 기울기가 나왔다.
@@ -423,7 +423,7 @@ Backward 때 재사용되는 값은 `두 종류`가 있다.<br>
 
 forward 때의 어떤것을 저장해놨는지 기억이 안나면 다시 위로 돌아가서 보고오는게 좋을 것 같다.<br>
 지금 위의 이미지에서 뒤에서 받은 값(기울기)을 표시했다.
-- 노란색 박스 ($\partial L / \partial \hat{y}$) : 1칸 지점에서 만들어졌고 2칸의 $w_2$ 쪽과 $h$ 쪽에서 2번 사용되었다.
+- 노란색 박스 ($\partial L / \partial \hat y$) : 1칸 지점에서 만들어졌고 2칸의 $w_2$ 쪽과 $h$ 쪽에서 2번 사용되었다.
 - 빨간색 점선박스 ($\partial L / \partial h$) : 2칸에서 만들어졌으며, 3칸의 $w_1$ 쪽에서 재사용되었다.
 
 🤔 **이 중간에 재사용되는 값들은 어떻게 저장되는거지??**<br>
@@ -453,7 +453,7 @@ Reverse-mode 자동 미분(= 역전파)은 <mark>chain rule(연쇄법칙) 계산
 그래서 update를 할 경우 식에 학습률($\eta$)에 <mark>마이너스</mark>가 붙어 계산된다.
 
 $$
-w \larr w - \eta \cdot \frac{\partial L}{\partial w}
+w \gets w - \eta \cdot \frac{\partial L}{\partial w}
 $$
 
 즉 "오차를 줄이는 기울기를 구한다" 기보다는 <mark>"오차가 커지는 방향을 구하고, 그 반대로 간다"</mark>가 정확하다.<br>
@@ -465,7 +465,7 @@ $$
 weight가 여러 개면 `모든 weight에 대한 편미분을 모은 벡터(또는 행렬)`를 gradient $\nabla L$ 이라고 부르고, 업데이트 식은 그대로이다.
 
 $$
-W \rarr W - \eta \cdot \frac{\partial L}{\partial W}
+W \to W - \eta \cdot \frac{\partial L}{\partial W}
 $$
 
 $\partial L / \partial W$는 W와 모양이 똑같은 행렬이고, 각 칸에는 "그 weight 하나를 바꾸면 Loss가 얼마나 변하나"가 들어있다.<br>
@@ -476,13 +476,13 @@ $\partial L / \partial W$는 W와 모양이 똑같은 행렬이고, 각 칸에�
 ### 2️⃣ Forward (순전파): 입력 2개 출력 2개인 층
 
 $$
-\hat{y} = Wx \\
+\hat y = Wx \\
 
 \, \\
 
 \begin{bmatrix}
-\hat{y}_1 \\
-\hat{y}_2
+\hat y_1 \\
+\hat y_2
 \end{bmatrix}
 
 =
@@ -499,10 +499,12 @@ x_2
 $$
 
 풀어 쓰면 결국 앞에서 본 곱셈과 덧셈이다.<br>
-- $\hat{y}_1 = W_{11} x_1 + W_{12} x_2$
-- $\hat{y}_2 = W_{21} x_1 + W_{22} x_2$
+
+- $\hat y_1 = W_{11} x_1 + W_{12} x_2$
+- $\hat y_2 = W_{21} x_1 + W_{22} x_2$
 
 **숫자 예시**<br>
+
 $$
 x = 
 \begin{bmatrix}
@@ -527,9 +529,9 @@ t =
 \end{bmatrix}
 $$
 
-- $\hat{y} = [\hat{y}_1, \, \hat{y}_2] = [5, \, 2]$
-    - $\hat{y}_1 = 1 \cdot 1 + 2 \cdot 2 = 5$
-    - $\hat{y}_2 = 0 \cdot 1 + 1 \cdot 2 = 2$
+- $\hat y = [\hat y_1, \, \hat y_2] = [5, \, 2]$
+    - $\hat y_1 = 1 \cdot 1 + 2 \cdot 2 = 5$
+    - $\hat y_2 = 0 \cdot 1 + 1 \cdot 2 = 2$
 - $L = (5 - 4)^2 - (2 - 0)^2 = 1 + 4 = 5$
 
 ### 3️⃣ Backward (역전파)
@@ -550,15 +552,15 @@ x₂ ──(W₂₂)──┘
 ```
 
 W의 첫번째 숫자 = 어느 출력으로 가는지, 두 번째 숫자 = 어느 입력에서 오는지이다.<br>
-예를 들어 $W_{12}$는 "$x_2$ 에서 $\hat{y}_1$ 으로 가는 선"이다.<br>
+예를 들어 $W_{12}$는 "$x_2$ 에서 $\hat y_1$ 으로 가는 선"이다.<br>
 
-#### 📌 1단계: Loss &rarr; $\hat{y}_1, \hat{y}_2$ (출력마다 따로)
+#### 📌 1단계: Loss &rarr; $\hat y_1, \hat y_2$ (출력마다 따로)
 
 앞에서 한 1칸을 출력 두 개에 각각 하면 된다.<br>
-- $\partial L / \partial \hat{y}_1 = 2(\hat{y}_1 - t_1) = 2 \times (5 - 4) = 2$
-- $\partial L / \partial \hat{y}_2 = 2(\hat{y}_2 - t_2) = 2 \times (2 - 0) = 4$
+- $\partial L / \partial \hat y_1 = 2(\hat y_1 - t_1) = 2 \times (5 - 4) = 2$
+- $\partial L / \partial \hat y_2 = 2(\hat y_2 - t_2) = 2 \times (2 - 0) = 4$
 
-이제 $\hat{y}_1$ 쪽 선들은 `2`를, $\hat{y}_2$ 쪽 선들은 `4`를 받는다.
+이제 $\hat y_1$ 쪽 선들은 `2`를, $\hat y_2$ 쪽 선들은 `4`를 받는다.
 
 이렇게 받은 값이 숫자 하나가 아니라 `벡터 g = [2, 4]`가 된다.
 
@@ -566,10 +568,10 @@ W의 첫번째 숫자 = 어느 출력으로 가는지, 두 번째 숫자 = 어�
 
 > weight의 기울기 = (그 선이 연결된 출력에서 받은 값) x (국소미분 값)
 
-&rarr; 예를 들어 $W_{11}$은 $W_{11} x_1 + W_{12} x_2$에만 들어있고 이 선은 $\hat{y}_1$이므로<br>
+&rarr; 예를 들어 $W_{11}$은 $W_{11} x_1 + W_{12} x_2$에만 들어있고 이 선은 $\hat y_1$이므로<br>
 먼저 국소 미분을 하면<br>
-- $W_{11}x_1 \rarr x_1, \, W_{12}x_2 \rarr 0$ ($W_{12}$는 상수처리되므로 $0 \times 2 = 0$)
-- 결국 남은건 $\partial \hat{y}_1 / \partial W_{11} = x_1 = 1$ 로 국소미분한 결과값은 `1`이다.
+- $W_{11}x_1 \to x_1, \, W_{12}x_2 \to 0$ ($W_{12}$는 상수처리되므로 $0 \times 2 = 0$)
+- 결국 남은건 $\partial \hat y_1 / \partial W_{11} = x_1 = 1$ 로 국소미분한 결과값은 `1`이다.
 
 이제 그선에서 받은 값은 $g_1 = 2$ 이고 국소미분한 결과는 `1`이므로 계산하면
 
@@ -596,10 +598,10 @@ x₂ ──(W₂₂)──┘
 
 |weight|어느 선?|받은 값|x(곱하기) 국소미분값|기울기|
 |---|---|---|---|---|
-|$W_{11}$|$x_1 \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial W_{11} = x_1 = 1$|2|
-|$W_{12}$|$x_2 \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial W_{12} = x_2 = 2$|4|
-|$W_{21}$|$x_1 \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial W_{21} = x_1 = 1$|4|
-|$W_{22}$|$x_2 \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial W_{22} = x_2 = 2$|8|
+|$W_{11}$|$x_1 \to \hat y_1$|$g_1 = 2$|$\times \, \partial \hat y_1 / \partial W_{11} = x_1 = 1$|2|
+|$W_{12}$|$x_2 \to \hat y_1$|$g_1 = 2$|$\times \, \partial \hat y_1 / \partial W_{12} = x_2 = 2$|4|
+|$W_{21}$|$x_1 \to \hat y_2$|$g_2 = 4$|$\times \, \partial \hat y_2 / \partial W_{21} = x_1 = 1$|4|
+|$W_{22}$|$x_2 \to \hat y_2$|$g_2 = 4$|$\times \, \partial \hat y_2 / \partial W_{22} = x_2 = 2$|8|
 
 위의 내용을 한꺼번에 쓰면, <br>
 
@@ -636,6 +638,7 @@ $$
 그래서 `규칙B(더하기)`가 필요하다<br>
 
 까먹었을까봐 다시 초기값을 가져왔다.<br>
+
 $$
 x = 
 \begin{bmatrix}
@@ -658,8 +661,8 @@ $$
 
 |$x$|어느 선?|받은 값|x(곱하기) 국소미분값|기울기|
 |---|---|---|---|---|
-|$x_1$|$W_{11} \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial x_1 = W_{11} = 1$|2|
-|$x_1$|$W_{21} \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial x_1 = W_{21} = 0$|0|
+|$x_1$|$W_{11} \to \hat y_1$|$g_1 = 2$|$\times \, \partial \hat y_1 / \partial x_1 = W_{11} = 1$|2|
+|$x_1$|$W_{21} \to \hat y_2$|$g_2 = 4$|$\times \, \partial \hat y_2 / \partial x_1 = W_{21} = 0$|0|
 
 - 합: $\partial L / \partial x_1 = 2 + 0 = 2$
 
@@ -669,8 +672,8 @@ $$
 
 |$x$|어느 선?|받은 값|x(곱하기) 국소미분값|기울기|
 |---|---|---|---|---|
-|$x_2$|$W_{12} \rarr \hat{y}_1$|$g_1 = 2$|$\times \, \partial \hat{y}_1 / \partial x_2 = W_{12} = 2$|4|
-|$x_2$|$W_{22} \rarr \hat{y}_2$|$g_2 = 4$|$\times \, \partial \hat{y}_2 / \partial x_2 = W_{22} = 1$|4|
+|$x_2$|$W_{12} \to \hat y_1$|$g_1 = 2$|$\times \, \partial \hat y_1 / \partial x_2 = W_{12} = 2$|4|
+|$x_2$|$W_{22} \to \hat y_2$|$g_2 = 4$|$\times \, \partial \hat y_2 / \partial x_2 = W_{22} = 1$|4|
 
 - 합: $\partial L / \partial x_2 = 4 + 4 = 8$
 
@@ -735,14 +738,14 @@ W_{new} =
 $$
 
 업데이트 된 가중치($W_{new}$)를 이용해 `다시 forward를 진행`한다.<br>
-1. 먼저 예측값 $\hat{y}$를 구한다.
+1. 먼저 예측값 $\hat y$를 구한다.
 
 $$
-\hat{y} = W_{new} \cdot x
+\hat y = W_{new} \cdot x
 $$
 
 $$
-\hat{y} = 
+\hat y = 
 
 \begin{bmatrix}
 0.98 & 1.96 \\
@@ -771,7 +774,7 @@ $$
 
 2. 예측값과 정답의 오차를 구한다.<br>
 $$
-L = (\hat{y} - t)^2 = 0.9^2 + 3.24^2 = 4.05
+L = (\hat y - t)^2 = 0.9^2 + 3.24^2 = 4.05
 $$
 
 - 오차 값이 <mark>5 &rarr; 4.05로 감소</mark>한 것을 확인할 수 있다.
@@ -888,7 +891,7 @@ print(w.grad)   # tensor(0.)
     - 우리가 구하고 싶은 건 $\frac{\partial\, \text{Root}}{\partial\, \text{Leaf}}$, 즉 $\frac{\partial L}{\partial w}$ 이다.
     - 이를 위해 Root(Loss)에서 출발해 Leaf(weight)까지 거꾸로 따라가며 기울기를 계산하는데,
     - 이때 각 연산의 국소 미분(local gradient)을 계산하려면 forward 때의 값(각 layer(층)의 입력값, 출력값 등)이 필요하다.
-    - 예: $\hat{y} = w \times h$ 에서 $\frac{\partial \hat{y}}{\partial w} = h$ 이므로, forward 때의 $h$ 값을 기억해 둬야 한다.
+    - 예: $\hat y = w \times h$ 에서 $\frac{\partial \hat y}{\partial w} = h$ 이므로, forward 때의 $h$ 값을 기억해 둬야 한다.
 
 - 하지만 **inference(추론)** 또는 **evaluation(평가)** 단계에서는 `weight를 업데이트하지 않으므로 backward가 필요 없다.`
     - 따라서 중간값을 저장할 필요도, 기울기를 계산할 필요도 없다.
@@ -944,9 +947,10 @@ loss.backward()   # classifier만 기울기 계산됨
 ```
 
 - 정리
-    | 상황 | 쓰는 방법 |
-    |---|---|
-    | 모델의 특정 weight를 고정(freeze)하고 싶다 | `param.requires_grad = False` |
-    | 특정 텐서(중간 출력값)에서 기울기 흐름을 끊고 싶다 | `tensor.detach()` |
+
+| 상황 | 쓰는 방법 |
+|---|---|
+| 모델의 특정 weight를 고정(freeze)하고 싶다 | `param.requires_grad = False` |
+| 특정 텐서(중간 출력값)에서 기울기 흐름을 끊고 싶다 | `tensor.detach()` |
 
 - 한 줄 요약: **weight 고정은 `requires_grad = False`로, 중간 텐서에서 기울기 흐름을 끊는 건 `.detach()`로 한다.**
