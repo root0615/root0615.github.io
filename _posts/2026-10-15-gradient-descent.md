@@ -1,5 +1,5 @@
 ---
-title: "경사하강법(Gradient Descent)에 대해 쉽게 알아보자."
+title: "[경사하강 1편] 경사하강법(Gradient Descent)에 대해 쉽게 알아보자."
 date: 2026-10-15
 categories: [Pytorch]
 tags: [경사하강, 학습률, Mini-batch, 안장점, Forward pass, backward pass]

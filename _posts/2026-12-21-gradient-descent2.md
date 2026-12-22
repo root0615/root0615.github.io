@@ -1,5 +1,5 @@
 ---
-title: "경사하강법(Gradient Descent)의 심화 내용을 알아보자"
+title: "[경사하강 2편] 경사하강법(Gradient Descent)의 심화 내용을 알아보자"
 date: 2026-12-21
 categories: [Pytorch]
 tags: [경사하강, 미분, 연쇄법칙, Forward pass, backward pass]
